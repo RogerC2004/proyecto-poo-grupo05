@@ -3,7 +3,7 @@ package clases;
 public class Casaca extends Prenda {
 
     private double costoForro;
-    private double costoAvios; // cierres y broches
+    private double costoAvios; 
 
     public Casaca(String codigo, String nombre, String tipoTela, double[] consumo,
                   int tiempoConfeccion, double precioVenta, double costoCostura,
@@ -15,7 +15,7 @@ public class Casaca extends Prenda {
         this.costoAvios = costoAvios;
     }
 
-    // Casaca = tela + costura + forro + avíos
+    
     @Override
     public double calcularCostoProduccion(int talla, double costoMetroTela) {
         return costoTela(talla, costoMetroTela) + costoCostura + costoForro + costoAvios;
