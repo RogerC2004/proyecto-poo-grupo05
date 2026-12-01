@@ -1,0 +1,451 @@
+/*
+ * Ventana creada con el diseñador de NetBeans (JFrame Form).
+ * Abra FrmPaquetes.java en NetBeans y use la pestaña "Design" para editarla.
+ */
+package gui;
+
+import clases.Paquete;
+import clases.Prenda;
+import clases.ServicioAcabado;
+import gestion.Sistema;
+import javax.swing.DefaultListModel;
+import javax.swing.table.DefaultTableModel;
+import utilitario.Util;
+
+/**
+ * RF04 - Gestión de Paquetes Promocionales (solo Administrador).
+ */
+public class FrmPaquetes extends javax.swing.JFrame {
+
+    private DefaultTableModel modelo;
+    private DefaultListModel<Object> modeloPrendas = new DefaultListModel<>();
+    private DefaultListModel<Object> modeloServicios = new DefaultListModel<>();
+
+    /**
+     * Creates new form FrmPaquetes
+     */
+    public FrmPaquetes() {
+        initComponents();
+        modelo = Util.crearModelo(new String[]{"Código", "Nombre", "Contenido", "Precio regular S/", "Precio promocional S/"});
+        tblDatos.setModel(modelo);
+        for (int i = 0; i < Sistema.prendas.getTotal(); i++) {
+            if (Sistema.prendas.get(i).isActivo()) {
+                modeloPrendas.addElement(Sistema.prendas.get(i));
+            }
+        }
+        for (int i = 0; i < Sistema.servicios.getTotal(); i++) {
+            modeloServicios.addElement(Sistema.servicios.get(i));
+        }
+        lstPrendas.setModel(modeloPrendas);
+        lstServicios.setModel(modeloServicios);
+        listar();
+    }
+
+    private Paquete leerFormulario() {
+        if (Util.hayVacios(txtCodigo, txtNombre, txtPrecio)) {
+            Util.error(this, "Código, nombre y precio son obligatorios.");
+            return null;
+        }
+        if (lstPrendas.getSelectedIndices().length == 0) {
+            Util.error(this, "Seleccione al menos una prenda para el paquete.");
+            return null;
+        }
+        double precio = Util.leerDouble(txtPrecio);
+        if (precio <= 0) {
+            Util.error(this, "El precio promocional debe ser mayor que cero.");
+            return null;
+        }
+        Paquete p = new Paquete(Util.texto(txtCodigo), Util.texto(txtNombre), precio);
+        for (Object pr : lstPrendas.getSelectedValuesList()) {
+            p.agregarPrenda((Prenda) pr);
+        }
+        for (Object s : lstServicios.getSelectedValuesList()) {
+            p.agregarServicio((ServicioAcabado) s);
+        }
+        return p;
+    }
+
+    private void registrar() {
+        Paquete p = leerFormulario();
+        if (p != null) {
+            resultado(Sistema.paquetes.registrar(p), "Paquete registrado.");
+        }
+    }
+
+    private void actualizar() {
+        Paquete p = leerFormulario();
+        if (p != null) {
+            resultado(Sistema.paquetes.actualizar(p), "Paquete actualizado.");
+        }
+    }
+
+    private void eliminar() {
+        resultado(Sistema.paquetes.eliminar(Util.texto(txtCodigo)), "Paquete eliminado.");
+    }
+
+    private void listar() {
+        modelo.setRowCount(0);
+        for (int i = 0; i < Sistema.paquetes.getTotal(); i++) {
+            Paquete p = Sistema.paquetes.get(i);
+            modelo.addRow(new Object[]{p.getCodigo(), p.getNombre(), p.getContenido(),
+                Util.dinero(p.getPrecioRegular()), Util.dinero(p.getPrecioPromocional())});
+        }
+    }
+
+    private void cargarFila(int fila) {
+        Paquete p = (Paquete) Sistema.paquetes.buscar(codigoFila(fila));
+        txtCodigo.setText(p.getCodigo());
+        txtNombre.setText(p.getNombre());
+        txtPrecio.setText("" + p.getPrecioPromocional());
+        lstPrendas.clearSelection();
+        lstServicios.clearSelection();
+        for (int i = 0; i < modeloPrendas.size(); i++) {
+            if (p.contiene((Prenda) modeloPrendas.get(i))) {
+                lstPrendas.addSelectionInterval(i, i);
+            }
+        }
+        for (int i = 0; i < modeloServicios.size(); i++) {
+            if (p.contiene((ServicioAcabado) modeloServicios.get(i))) {
+                lstServicios.addSelectionInterval(i, i);
+            }
+        }
+    }
+
+    private void limpiar() {
+        Util.limpiar(txtCodigo, txtNombre, txtPrecio);
+        lstPrendas.clearSelection();
+        lstServicios.clearSelection();
+        tblDatos.clearSelection();
+    }
+
+    private void seleccionarFila() {
+        int fila = tblDatos.getSelectedRow();
+        if (fila >= 0) {
+            cargarFila(fila);
+        }
+    }
+
+    private String codigoFila(int fila) {
+        return modelo.getValueAt(fila, 0).toString();
+    }
+
+    // Si error es null la operación fue exitosa
+    private void resultado(String error, String mensajeExito) {
+        if (error == null) {
+            listar();
+            limpiar();
+            Util.mensaje(this, mensajeExito);
+        } else {
+            Util.error(this, error);
+        }
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        pnlDatos = new javax.swing.JPanel();
+        lblCodigo = new javax.swing.JLabel();
+        txtCodigo = new javax.swing.JTextField();
+        lblNombre = new javax.swing.JLabel();
+        txtNombre = new javax.swing.JTextField();
+        lblPrecio = new javax.swing.JLabel();
+        txtPrecio = new javax.swing.JTextField();
+        lblAyuda = new javax.swing.JLabel();
+        lblPrendas = new javax.swing.JLabel();
+        spPrendas = new javax.swing.JScrollPane();
+        lstPrendas = new javax.swing.JList<>();
+        lblServicios = new javax.swing.JLabel();
+        spServicios = new javax.swing.JScrollPane();
+        lstServicios = new javax.swing.JList<>();
+        btnRegistrar = new javax.swing.JButton();
+        btnActualizar = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
+        spTabla = new javax.swing.JScrollPane();
+        tblDatos = new javax.swing.JTable();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle(".: Gestión de Paquetes Promocionales :.");
+        setResizable(false);
+
+        pnlDatos.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos del paquete"));
+        lblCodigo.setText("Código:");
+
+        lblNombre.setText("Nombre:");
+
+        lblPrecio.setText("Precio promocional S/:");
+
+        lblAyuda.setText("Use Ctrl + clic para elegir varias prendas o servicios.");
+
+        lblPrendas.setText("Prendas incluidas:");
+
+        spPrendas.setViewportView(lstPrendas);
+
+        lblServicios.setText("Servicios incluidos:");
+
+        spServicios.setViewportView(lstServicios);
+
+        javax.swing.GroupLayout pnlDatosLayout = new javax.swing.GroupLayout(pnlDatos);
+        pnlDatos.setLayout(pnlDatosLayout);
+        pnlDatosLayout.setHorizontalGroup(
+            pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(lblCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(170, 170, 170)
+                .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(lblNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(170, 170, 170)
+                .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(lblPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(170, 170, 170)
+                .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(lblAyuda, javax.swing.GroupLayout.PREFERRED_SIZE, 365, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(400, 400, 400)
+                .addComponent(lblPrendas, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(400, 400, 400)
+                .addComponent(spPrendas, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(595, 595, 595)
+                .addComponent(lblServicios, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(595, 595, 595)
+                .addComponent(spServicios, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+        );
+        pnlDatosLayout.setVerticalGroup(
+            pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(lblCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(50, 50, 50)
+                .addComponent(lblNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(46, 46, 46)
+                .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(88, 88, 88)
+                .addComponent(lblPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(84, 84, 84)
+                .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(126, 126, 126)
+                .addComponent(lblAyuda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(lblPrendas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(spPrendas, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(lblServicios, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(pnlDatosLayout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(spServicios, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+        );
+
+        btnRegistrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/registrar.png"))); // NOI18N
+        btnRegistrar.setText("Registrar");
+        btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarActionPerformed(evt);
+            }
+        });
+
+        btnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/actualizar.png"))); // NOI18N
+        btnActualizar.setText("Actualizar");
+        btnActualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActualizarActionPerformed(evt);
+            }
+        });
+
+        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/eliminar.png"))); // NOI18N
+        btnEliminar.setText("Eliminar");
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
+
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/cerrar.png"))); // NOI18N
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
+
+        tblDatos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblDatosMouseClicked(evt);
+            }
+        });
+        tblDatos.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tblDatosKeyReleased(evt);
+            }
+        });
+        spTabla.setViewportView(tblDatos);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(pnlDatos, javax.swing.GroupLayout.PREFERRED_SIZE, 800, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(btnRegistrar, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(157, 157, 157)
+                .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(302, 302, 302)
+                .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(447, 447, 447)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(spTabla, javax.swing.GroupLayout.PREFERRED_SIZE, 800, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(pnlDatos, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(217, 217, 217)
+                .addComponent(btnRegistrar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(217, 217, 217)
+                .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(217, 217, 217)
+                .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(217, 217, 217)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(262, 262, 262)
+                .addComponent(spTabla, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        try {
+            registrar();
+        } catch (NumberFormatException ex) {
+            Util.error(this, "Revise los campos numéricos: deben contener números válidos.");
+        }
+    }//GEN-LAST:event_btnRegistrarActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        try {
+            actualizar();
+        } catch (NumberFormatException ex) {
+            Util.error(this, "Revise los campos numéricos: deben contener números válidos.");
+        }
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        if (Util.confirmar(this, "¿Seguro que desea eliminar el registro?")) {
+            eliminar();
+        }
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        limpiar();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void tblDatosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblDatosMouseClicked
+        seleccionarFila();
+    }//GEN-LAST:event_tblDatosMouseClicked
+
+    private void tblDatosKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tblDatosKeyReleased
+        seleccionarFila(); // permite moverse con las flechas del teclado
+    }//GEN-LAST:event_tblDatosKeyReleased
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnActualizar;
+    private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnRegistrar;
+    private javax.swing.JLabel lblAyuda;
+    private javax.swing.JLabel lblCodigo;
+    private javax.swing.JLabel lblNombre;
+    private javax.swing.JLabel lblPrecio;
+    private javax.swing.JLabel lblPrendas;
+    private javax.swing.JLabel lblServicios;
+    private javax.swing.JList<Object> lstPrendas;
+    private javax.swing.JList<Object> lstServicios;
+    private javax.swing.JPanel pnlDatos;
+    private javax.swing.JScrollPane spPrendas;
+    private javax.swing.JScrollPane spServicios;
+    private javax.swing.JScrollPane spTabla;
+    private javax.swing.JTable tblDatos;
+    private javax.swing.JTextField txtCodigo;
+    private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtPrecio;
+    // End of variables declaration//GEN-END:variables
+}
