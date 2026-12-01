@@ -25,7 +25,7 @@ public abstract class Comprobante {
     public String generarTexto() {
         StringBuilder sb = new StringBuilder();
         String linea = "--------------------------------------------------------------------------\n";
-        sb.append("              CONFECCIONES GAMARRA S.A.C. - RUC 20601234567\n");
+        sb.append("                   NEXO TEXTIL S.A.C. - RUC 20601234567\n");
         sb.append("                  Jr. Gamarra 1234, La Victoria - Lima\n");
         sb.append(linea);
         sb.append(getTipo().toUpperCase()).append(" ELECTRÓNICA N° ").append(numero).append("\n");
