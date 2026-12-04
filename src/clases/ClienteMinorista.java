@@ -9,7 +9,7 @@ public class ClienteMinorista extends Cliente {
 
     @Override
     public double calcularDescuento(double montoPrendas, int totalPrendas, boolean tieneLogo) {
-        return 0; // el minorista no tiene descuento
+        return 0; 
     }
 
     @Override
