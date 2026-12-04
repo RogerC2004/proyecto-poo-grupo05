@@ -11,7 +11,6 @@ public class ClienteInstitucional extends Cliente {
 
     @Override
     public double calcularDescuento(double montoPrendas, int totalPrendas, boolean tieneLogo) {
-        // Precio especial en uniformes con logo (estampado o bordado)
         if (tieneLogo) {
             return montoPrendas * PORCENTAJE;
         }
