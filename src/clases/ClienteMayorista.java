@@ -12,7 +12,6 @@ public class ClienteMayorista extends Cliente {
 
     @Override
     public double calcularDescuento(double montoPrendas, int totalPrendas, boolean tieneLogo) {
-        // Descuento por volumen a partir de 200 prendas
         if (totalPrendas >= PRENDAS_PARA_DESCUENTO) {
             return montoPrendas * PORCENTAJE;
         }
