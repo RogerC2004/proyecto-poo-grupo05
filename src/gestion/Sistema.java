@@ -3,10 +3,7 @@ package gestion;
 import clases.*;
 import java.time.LocalDate;
 
-/**
- * Punto central de datos: aquí viven TODOS los arreglos de objetos (en memoria).
- * Son static para que todas las ventanas usen los mismos datos.
- */
+
 public class Sistema {
 
     public static GestionEmpleado empleados = new GestionEmpleado();
@@ -26,7 +23,7 @@ public class Sistema {
         return usuarioActual != null && usuarioActual.getRol().equals(rol);
     }
 
-    // Datos de prueba para no empezar con el sistema vacío
+    
     public static void cargarDatos() {
         if (datosCargados) return;
         datosCargados = true;
@@ -83,7 +80,7 @@ public class Sistema {
         cargarPedidosDemo();
     }
 
-    // Se crean usando el MISMO flujo que la interfaz, así también se prueban las reglas
+    
     private static void cargarPedidosDemo() {
         Empleado ventas = empleados.buscarPorUsuario("ventas");
         Empleado ventas2 = empleados.buscarPorUsuario("ventas2");
@@ -91,7 +88,7 @@ public class Sistema {
         Prenda polo = (Prenda) prendas.buscar("P01");
         Prenda jean = (Prenda) prendas.buscar("P02");
 
-        // Pedido 1: mayorista, 220 polos con estampado -> queda "En Confección"
+        
         Pedido p1 = new Pedido(ventas);
         p1.setCliente((Cliente) clientes.buscar("20512345678"));
         p1.setFechaEntrega(LocalDate.now().plusDays(20));
@@ -103,7 +100,7 @@ public class Sistema {
         pedidos.iniciarCorte(p1, jefe);
         pedidos.registrarAvance(p1);
 
-        // Pedido 2: colegio, uniformes escolares + polos con bordado -> queda "Registrado"
+        
         Pedido p2 = new Pedido(ventas2);
         p2.setCliente((Cliente) clientes.buscar("20187654321"));
         p2.setFechaEntrega(LocalDate.now().plusDays(25));
@@ -115,7 +112,7 @@ public class Sistema {
         p2.agregarDetalle(new DetalleServicio((ServicioAcabado) servicios.buscar("S02"), 40));
         pedidos.registrarPedido(p2);
 
-        // Pedido 3: minorista, 60 jeans -> recorre todo el flujo hasta "Entregado"
+        
         Pedido p3 = new Pedido(ventas);
         p3.setCliente((Cliente) clientes.buscar("10456789"));
         p3.setFechaEntrega(LocalDate.now().plusDays(10));
@@ -124,8 +121,29 @@ public class Sistema {
         pedidos.confirmar(p3);
         pedidos.iniciarCorte(p3, jefe);
         pedidos.registrarAvance(p3);
-        pedidos.controlCalidad(p3, new int[]{0, 0, 2, 0});   // 2 defectuosas -> vuelven
-        pedidos.controlCalidad(p3, new int[]{0, 0, 0, 0});   // aprobado
+        pedidos.controlCalidad(p3, new int[]{0, 0, 2, 0});   
+        pedidos.controlCalidad(p3, new int[]{0, 0, 0, 0});   
         pedidos.despachar(p3, "Boleta", null, null);
+
+        Pedido p4 = new Pedido(ventas2);
+        p4.setCliente((Cliente) clientes.buscar("20512345678"));
+        p4.setFechaEntrega(LocalDate.now().plusDays(15));
+        p4.agregarDetalle(new DetallePrenda(polo, telas.buscarPorTipoColor("Jersey Algodón Pima", "blanco"), 1, 60));
+        p4.agregarDetalle(new DetalleServicio((ServicioAcabado) servicios.buscar("S03"), 60));
+        pedidos.registrarPedido(p4);
+        pedidos.confirmar(p4);
+
+        Prenda casaca = (Prenda) prendas.buscar("P03");
+        Pedido p5 = new Pedido(ventas);
+        p5.setCliente((Cliente) clientes.buscar("20187654321"));
+        p5.setFechaEntrega(LocalDate.now().plusDays(12));
+        p5.agregarDetalle(new DetallePrenda(casaca, telas.buscarPorTipoColor("Drill", "negro"), 2, 50));
+        p5.agregarDetalle(new DetalleServicio((ServicioAcabado) servicios.buscar("S02"), 50));
+        pedidos.registrarPedido(p5);
+        pedidos.confirmar(p5);
+        pedidos.iniciarCorte(p5, jefe);
+        pedidos.registrarAvance(p5);
+        pedidos.registrarAvance(p5);
+        pedidos.controlCalidad(p5, new int[]{0, 0, 0, 0});
     }
 }
