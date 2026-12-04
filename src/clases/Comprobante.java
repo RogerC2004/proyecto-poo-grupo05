@@ -3,9 +3,7 @@ package clases;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-/**
- * Clase abstracta para Boleta y Factura.
- */
+
 public abstract class Comprobante {
 
     protected String numero;
@@ -18,9 +16,9 @@ public abstract class Comprobante {
         this.numero = generarNumero();
     }
 
-    protected abstract String generarNumero();   // cada tipo tiene su serie y correlativo
+    protected abstract String generarNumero();   
     public abstract String getTipo();
-    protected abstract String getDatosCliente(); // la factura muestra RUC y razón social
+    protected abstract String getDatosCliente(); 
 
     public String generarTexto() {
         StringBuilder sb = new StringBuilder();
@@ -54,7 +52,7 @@ public abstract class Comprobante {
         return sb.toString();
     }
 
-    // Evita que se muestre "-0.00"
+    
     private double negativo(double valor) {
         return valor == 0 ? 0 : -valor;
     }
