@@ -1,9 +1,6 @@
 package clases;
 
-/**
- * Paquete promocional: lista de prendas y servicios con un precio cerrado.
- * Usa arreglos de objetos (composición/agregación).
- */
+
 public class Paquete implements Identificable {
 
     private String codigo;
