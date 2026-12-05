@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 
 public class Pedido implements Identificable {
 
-    // Estados del pedido
+    
     public static final String NUEVO = "Nuevo";
     public static final String REGISTRADO = "Registrado";
     public static final String CONFIRMADO = "Confirmado";
@@ -40,8 +40,8 @@ public class Pedido implements Identificable {
 
     private double adelanto = 0;
     private String situacionAdelanto = "Sin adelanto";
-    private int[] defectuosos = new int[4];   // por talla S, M, L, XL
-    private double metrosTela = 0;            // tela usada (sin merma)
+    private int[] defectuosos = new int[4];   
+    private double metrosTela = 0;            
     private double metrosMerma = 0;
     private Comprobante comprobante;
 
@@ -50,7 +50,7 @@ public class Pedido implements Identificable {
         this.fechaRegistro = LocalDate.now();
     }
 
-    // ---------- Detalles ----------
+   
     public boolean agregarDetalle(DetallePedido d) {
         if (numDetalles == detalles.length) {
             return false;
@@ -68,7 +68,7 @@ public class Pedido implements Identificable {
         numDetalles--;
     }
 
-    // ---------- Cálculos (recorren el arreglo de detalles) ----------
+    
     public int getTotalPrendas() {
         int total = 0;
         for (int i = 0; i < numDetalles; i++) {
@@ -124,7 +124,7 @@ public class Pedido implements Identificable {
         return monto;
     }
 
-    // Polimorfismo: cada tipo de cliente calcula su propio descuento
+    
     public double getDescuento() {
         if (cliente == null) return 0;
         return redondear(cliente.calcularDescuento(getMontoPrendas(), getTotalPrendas(), requiereAcabado()));
@@ -158,7 +158,7 @@ public class Pedido implements Identificable {
         return Math.round(valor * 100.0) / 100.0;
     }
 
-    // ---------- Estado e historial ----------
+    
     public void cambiarEstado(String nuevoEstado, String observacion) {
         estado = nuevoEstado;
         String fecha = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
@@ -195,7 +195,7 @@ public class Pedido implements Identificable {
         return estado.equals(ENTREGADO) && !fechaDespacho.isAfter(fechaEntrega);
     }
 
-    // Texto que se muestra en la ventana de gestión
+    
     public String getDetalleTexto() {
         DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         StringBuilder sb = new StringBuilder();
@@ -221,7 +221,7 @@ public class Pedido implements Identificable {
         return sb.toString();
     }
 
-    // ---------- Getters y setters ----------
+    
     @Override
     public String getCodigo() { return String.valueOf(numero); }
     public int getNumero() { return numero; }
