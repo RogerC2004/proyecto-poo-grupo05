@@ -3,11 +3,11 @@ package clases;
 public class DetallePaquete extends DetallePedido {
 
     private Paquete paquete;
-    private Tela[] telas;   // la tela de cada prenda del paquete (mismo orden)
+    private Tela[] telas;   
     private int talla;
     private String color;
 
-    // cantidad = número de paquetes (kits)
+    
     public DetallePaquete(Paquete paquete, Tela[] telas, int talla, String color, int cantidad) {
         super(cantidad);
         this.paquete = paquete;
@@ -23,7 +23,7 @@ public class DetallePaquete extends DetallePedido {
 
     @Override
     public double getPrecioUnitario() {
-        return paquete.getPrecioPromocional(); // se respeta el precio cerrado
+        return paquete.getPrecioPromocional(); 
     }
 
     @Override
