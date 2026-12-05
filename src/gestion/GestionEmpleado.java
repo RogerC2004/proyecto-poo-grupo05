@@ -22,7 +22,7 @@ public class GestionEmpleado extends GestionBase {
         return null;
     }
 
-    // Sobrescribe registrar para validar también que el usuario no se repita
+    
     @Override
     public String registrar(Identificable obj) {
         Empleado e = (Empleado) obj;
@@ -45,7 +45,7 @@ public class GestionEmpleado extends GestionBase {
         return super.actualizar(obj);
     }
 
-    // RF09: devuelve el empleado si las credenciales son correctas, o null
+    
     public Empleado autenticar(String usuario, String contrasena) {
         for (int i = 0; i < total; i++) {
             if (get(i).validarCredenciales(usuario, contrasena)) {
