@@ -3,8 +3,8 @@ package clases;
 public class DetallePrenda extends DetallePedido {
 
     private Prenda prenda;
-    private Tela tela;   // tela concreta (tipo + color)
-    private int talla;   // índice en Prenda.TALLAS
+    private Tela tela;   
+    private int talla;   
 
     public DetallePrenda(Prenda prenda, Tela tela, int talla, int cantidad) {
         super(cantidad);
