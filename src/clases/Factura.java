@@ -12,7 +12,7 @@ public class Factura extends Comprobante {
         this.razonSocial = razonSocial;
     }
 
-    // La factura exige RUC (11 dígitos) y razón social
+    
     public static String validarDatos(String ruc, String razonSocial) {
         if (ruc == null || !ruc.matches("\\d{11}")) {
             return "Para emitir Factura el RUC debe tener 11 dígitos.";
