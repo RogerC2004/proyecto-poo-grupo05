@@ -21,7 +21,7 @@ public class GestionTela extends GestionBase {
         return null;
     }
 
-    // Costo por metro de referencia de un tipo de tela (la primera que encuentre)
+    
     public double costoMetroDeTipo(String tipo) {
         for (int i = 0; i < total; i++) {
             if (get(i).getTipo().equalsIgnoreCase(tipo)) {
@@ -31,7 +31,7 @@ public class GestionTela extends GestionBase {
         return 0;
     }
 
-    // Lista de tipos de tela sin repetir (para los combos)
+    
     public String[] getTipos() {
         String[] lista = new String[total];
         int n = 0;
@@ -44,7 +44,7 @@ public class GestionTela extends GestionBase {
         return recortar(lista, n);
     }
 
-    // Lista de colores sin repetir
+    
     public String[] getColores() {
         String[] lista = new String[total];
         int n = 0;
