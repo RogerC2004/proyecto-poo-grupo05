@@ -2,12 +2,7 @@ package gestion;
 
 import clases.Identificable;
 
-/**
- * Clase padre de todas las gestiones. Guarda los objetos en un ARREGLO
- * (igual que GestionLibro del laboratorio) y tiene las operaciones comunes:
- * buscar, registrar, actualizar y eliminar.
- * Los métodos devuelven null si todo salió bien, o un mensaje de error.
- */
+
 public abstract class GestionBase {
 
     protected Identificable[] datos;
@@ -39,7 +34,7 @@ public abstract class GestionBase {
         return null;
     }
 
-    // Reemplaza el objeto que tiene el mismo código por el nuevo
+    
     public String actualizar(Identificable obj) {
         for (int i = 0; i < total; i++) {
             if (datos[i].getCodigo().equalsIgnoreCase(obj.getCodigo())) {
@@ -53,7 +48,7 @@ public abstract class GestionBase {
     public String eliminar(String codigo) {
         for (int i = 0; i < total; i++) {
             if (datos[i].getCodigo().equalsIgnoreCase(codigo)) {
-                // correr los demás elementos una posición a la izquierda
+                
                 for (int j = i; j < total - 1; j++) {
                     datos[j] = datos[j + 1];
                 }
