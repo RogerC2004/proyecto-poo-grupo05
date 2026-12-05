@@ -1,15 +1,13 @@
 package clases;
 
-/**
- * Servicios de acabado: estampado, bordado de logo, empaque personalizado.
- */
+
 public class ServicioAcabado implements Identificable {
 
     private String codigo;
     private String nombre;
     private double precioPorPrenda;
     private double costoPorPrenda;
-    private boolean requiereAcabado; // true si es estampado o bordado (etapa "En Acabado")
+    private boolean requiereAcabado; 
 
     public ServicioAcabado(String codigo, String nombre, double precioPorPrenda,
                            double costoPorPrenda, boolean requiereAcabado) {
