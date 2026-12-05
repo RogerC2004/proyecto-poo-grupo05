@@ -52,7 +52,7 @@ public class Paquete implements Identificable {
         return false;
     }
 
-    // Lo que costaría comprar todo por separado (para comparar con el precio promocional)
+    
     public double getPrecioRegular() {
         double suma = 0;
         for (int i = 0; i < numPrendas; i++) {
