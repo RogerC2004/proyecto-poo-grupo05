@@ -4,7 +4,7 @@ public class DetalleServicio extends DetallePedido {
 
     private ServicioAcabado servicio;
 
-    // cantidad = número de prendas a las que se aplica el servicio
+    
     public DetalleServicio(ServicioAcabado servicio, int cantidad) {
         super(cantidad);
         this.servicio = servicio;
@@ -22,7 +22,7 @@ public class DetalleServicio extends DetallePedido {
 
     @Override
     public int getCantidadPrendas() {
-        return 0; // un servicio no agrega prendas nuevas
+        return 0; 
     }
 
     @Override
