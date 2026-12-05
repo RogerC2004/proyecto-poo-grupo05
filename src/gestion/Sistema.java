@@ -15,7 +15,7 @@ public class Sistema {
     public static GestionPaquete paquetes = new GestionPaquete();
     public static GestionPedido pedidos = new GestionPedido();
 
-    public static Empleado usuarioActual; // quién inició sesión
+    public static Empleado usuarioActual; 
 
     private static boolean datosCargados = false;
 
