@@ -1,8 +1,6 @@
 package clases;
 
-/**
- * Insumos o avíos: botones, cierres, etiquetas, hilos.
- */
+
 public class Insumo implements Identificable {
 
     private String codigo;
