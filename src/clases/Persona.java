@@ -1,8 +1,6 @@
 package clases;
 
-/**
- * Clase abstracta padre de Empleado y Cliente.
- */
+
 public abstract class Persona implements Identificable {
 
     protected String documento;
@@ -30,6 +28,6 @@ public abstract class Persona implements Identificable {
         this.nombres = nombres;
     }
 
-    // Cada subclase dice qué tipo de persona es
+   
     public abstract String getTipo();
 }
