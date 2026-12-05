@@ -5,9 +5,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Métodos de ayuda que usan todas las ventanas (para no repetir código).
- */
+
 public class Util {
 
     public static String texto(JTextField campo) {
@@ -54,7 +52,7 @@ public class Util {
         return String.format("%.2f", valor);
     }
 
-    // Modelo de tabla que no deja editar las celdas con doble clic
+    
     public static DefaultTableModel crearModelo(String[] columnas) {
         return new DefaultTableModel(columnas, 0) {
             @Override
