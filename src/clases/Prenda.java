@@ -1,9 +1,6 @@
 package clases;
 
-/**
- * Clase abstracta para los modelos de prenda.
- * Polo, Jean y Casaca heredan de aquí y sobrescriben calcularCostoProduccion().
- */
+
 public abstract class Prenda implements Identificable, Costeable {
 
     public static final String[] TALLAS = {"S", "M", "L", "XL"};
@@ -12,13 +9,13 @@ public abstract class Prenda implements Identificable, Costeable {
 
     protected String codigo;
     protected String nombre;
-    protected String tipoTela;        // tela principal (ej. "Jersey Algodón Pima")
-    protected double[] consumo;       // metros de tela por talla S, M, L, XL
-    protected int tiempoConfeccion;   // minutos por prenda
+    protected String tipoTela;        
+    protected double[] consumo;       
+    protected int tiempoConfeccion;   
     protected double precioVenta;
     protected double costoCostura;
-    protected String codigoInsumo;    // insumo que usa cada prenda (ej. botón)
-    protected int cantidadInsumo;     // unidades de ese insumo por prenda
+    protected String codigoInsumo;    
+    protected int cantidadInsumo;     
     protected String estado;
 
     public Prenda(String codigo, String nombre, String tipoTela, double[] consumo,
@@ -36,7 +33,7 @@ public abstract class Prenda implements Identificable, Costeable {
         this.estado = estado;
     }
 
-    // Costo de la tela que usa una prenda de cierta talla
+    
     protected double costoTela(int talla, double costoMetroTela) {
         return consumo[talla] * costoMetroTela;
     }
