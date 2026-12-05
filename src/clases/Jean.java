@@ -12,7 +12,7 @@ public class Jean extends Prenda {
         this.costoLavado = costoLavado;
     }
 
-    // Jean = tela + costura + proceso de lavado
+    
     @Override
     public double calcularCostoProduccion(int talla, double costoMetroTela) {
         return costoTela(talla, costoMetroTela) + costoCostura + costoLavado;
