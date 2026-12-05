@@ -4,14 +4,10 @@ import clases.*;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 
-/**
- * Lógica de los pedidos: validaciones de registro (RF05),
- * flujo de estados (RF06) y despacho con comprobante (RF07).
- * Cada método devuelve null si todo salió bien, o el motivo del error.
- */
+
 public class GestionPedido extends GestionBase {
 
-    public static final int CAPACIDAD_PLANTA_POR_DIA = 100; // prendas por día
+    public static final int CAPACIDAD_PLANTA_POR_DIA = 100; 
     public static final int MINIMO_PRENDAS = 50;
     public static final int MINIMO_DIAS_ENTREGA = 7;
 
@@ -29,7 +25,7 @@ public class GestionPedido extends GestionBase {
         return (Pedido) buscar(String.valueOf(numero));
     }
 
-    // ===================== RF05: VALIDACIONES =====================
+    
     public String validar(Pedido p) {
         if (p.getCliente() == null) {
             return "Debe seleccionar un cliente.";
@@ -37,7 +33,7 @@ public class GestionPedido extends GestionBase {
         if (p.getNumDetalles() == 0) {
             return "El pedido no tiene detalles.";
         }
-        // (d) mínimo de prendas y de días
+        
         int prendas = p.getTotalPrendas();
         if (prendas < MINIMO_PRENDAS) {
             return "El pedido debe tener mínimo " + MINIMO_PRENDAS + " prendas (tiene " + prendas + ").";
@@ -47,7 +43,7 @@ public class GestionPedido extends GestionBase {
             return "La fecha de entrega debe ser de al menos " + MINIMO_DIAS_ENTREGA
                  + " días (desde el " + utilitario.Fechas.formatear(fechaMinima) + ").";
         }
-        // Un modelo descontinuado no puede pedirse
+        
         for (int i = 0; i < p.getNumDetalles(); i++) {
             DetallePedido d = p.getDetalle(i);
             if (d instanceof DetallePrenda && !((DetallePrenda) d).getPrenda().isActivo()) {
@@ -63,7 +59,7 @@ public class GestionPedido extends GestionBase {
                 }
             }
         }
-        // (a) tela suficiente (+5% de merma), descontando lo ya reservado por otros pedidos
+        
         for (int i = 0; i < Sistema.telas.getTotal(); i++) {
             Tela t = Sistema.telas.get(i);
             double requerido = p.metrosDeTela(t) * (1 + Pedido.MERMA);
@@ -75,7 +71,7 @@ public class GestionPedido extends GestionBase {
                 }
             }
         }
-        // (b) insumos suficientes
+        
         for (int i = 0; i < Sistema.insumos.getTotal(); i++) {
             Insumo ins = Sistema.insumos.get(i);
             int requerido = p.unidadesDeInsumo(ins);
@@ -87,7 +83,7 @@ public class GestionPedido extends GestionBase {
                 }
             }
         }
-        // (c) capacidad de la planta
+        
         int dias = diasHabiles(LocalDate.now(), p.getFechaEntrega());
         int capacidad = dias * CAPACIDAD_PLANTA_POR_DIA;
         int comprometidas = prendasComprometidas();
@@ -100,7 +96,7 @@ public class GestionPedido extends GestionBase {
         return null;
     }
 
-    // Tela que ya está "apartada" por pedidos registrados o confirmados (aún no cortados)
+    
     private double metrosReservados(Tela t) {
         double metros = 0;
         for (int i = 0; i < total; i++) {
@@ -123,7 +119,7 @@ public class GestionPedido extends GestionBase {
         return unidades;
     }
 
-    // Prendas de pedidos activos que todavía no terminan de fabricarse
+    
     public int prendasComprometidas() {
         int prendas = 0;
         for (int i = 0; i < total; i++) {
@@ -135,7 +131,7 @@ public class GestionPedido extends GestionBase {
         return prendas;
     }
 
-    // Días de lunes a viernes desde mañana hasta la fecha de entrega
+    
     public static int diasHabiles(LocalDate desde, LocalDate hasta) {
         int dias = 0;
         LocalDate dia = desde.plusDays(1);
@@ -154,12 +150,12 @@ public class GestionPedido extends GestionBase {
             return error;
         }
         correlativo++;
-        p.setNumero(correlativo); // número correlativo automático
+        p.setNumero(correlativo); 
         p.cambiarEstado(Pedido.REGISTRADO, "Registrado por " + p.getEjecutivo());
         return registrar(p);
     }
 
-    // ===================== RF06: FLUJO DE ESTADOS =====================
+    
     private String verificarModificable(Pedido p) {
         if (!p.esModificable()) {
             return "El pedido N° " + p.getNumero() + " está " + p.getEstado() + " y ya no puede modificarse.";
@@ -185,7 +181,7 @@ public class GestionPedido extends GestionBase {
         if (!p.getEstado().equals(Pedido.CONFIRMADO)) {
             return "Solo se inicia el corte de pedidos Confirmados (con adelanto pagado).";
         }
-        // Volver a verificar el stock antes de descontar
+        
         for (int i = 0; i < Sistema.telas.getTotal(); i++) {
             Tela t = Sistema.telas.get(i);
             double requerido = p.metrosDeTela(t) * (1 + Pedido.MERMA);
@@ -201,7 +197,7 @@ public class GestionPedido extends GestionBase {
                      + " unidades de " + ins.getNombre() + ".";
             }
         }
-        // Descontar tela (con merma) e insumos del inventario
+        
         double totalMetros = 0;
         for (int i = 0; i < Sistema.telas.getTotal(); i++) {
             Tela t = Sistema.telas.get(i);
@@ -267,7 +263,7 @@ public class GestionPedido extends GestionBase {
         return null;
     }
 
-    // ===================== RF07: DESPACHO Y FACTURACIÓN =====================
+    
     public String despachar(Pedido p, String tipoComprobante, String ruc, String razonSocial) {
         String error = verificarModificable(p);
         if (error != null) return error;
