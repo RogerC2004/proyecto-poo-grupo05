@@ -9,7 +9,7 @@ public class Polo extends Prenda {
               costoCostura, codigoInsumo, cantidadInsumo, estado);
     }
 
-    // Polo = tela + costura
+    
     @Override
     public double calcularCostoProduccion(int talla, double costoMetroTela) {
         return costoTela(talla, costoMetroTela) + costoCostura;
